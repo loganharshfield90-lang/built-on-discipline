@@ -63,21 +63,6 @@ as $$
   select role from public.profiles where id = (select auth.uid())
 $$;
 
-create or replace function public.is_assigned_coach(target_trainee uuid)
-returns boolean
-language sql
-stable
-security definer
-set search_path = ''
-as $$
-  select exists (
-    select 1 from public.coach_trainee_assignments
-    where coach_id = (select auth.uid())
-      and trainee_id = target_trainee
-      and active = true
-  )
-$$;
-
 create table public.coach_trainee_assignments (
   id uuid primary key default gen_random_uuid(),
   coach_id uuid not null references public.profiles(id) on delete cascade,
@@ -87,6 +72,21 @@ create table public.coach_trainee_assignments (
   unique (coach_id, trainee_id),
   check (coach_id <> trainee_id)
 );
+
+create or replace function public.is_assigned_coach(target_trainee uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $
+  select exists (
+    select 1 from public.coach_trainee_assignments
+    where coach_id = (select auth.uid())
+      and trainee_id = target_trainee
+      and active = true
+  )
+$;
 
 create table public.training_programs (
   id uuid primary key default gen_random_uuid(),
