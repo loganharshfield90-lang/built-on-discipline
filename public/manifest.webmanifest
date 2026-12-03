@@ -1,0 +1,10 @@
+{
+  "name": "Built on Discipline",
+  "short_name": "Built on Discipline",
+  "description": "Training, coaching, and measurable progress.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0c0e",
+  "theme_color": "#0b0c0e",
+  "icons": []
+}
