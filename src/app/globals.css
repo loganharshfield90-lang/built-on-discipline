@@ -1,0 +1,68 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0c0e;
+  --panel: #141619;
+  --panel-soft: #1b1e22;
+  --line: #30343a;
+  --gold: #d5a83c;
+  --gold-light: #f0cb68;
+  --white: #f7f7f4;
+  --muted: #a5a8ae;
+}
+* { box-sizing: border-box; }
+html { min-height: 100%; background: var(--bg); }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 82% 8%, #292315 0, transparent 32%), var(--bg);
+  color: var(--white);
+  font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+.page-shell, .dashboard-shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; min-height: 100vh; }
+.topbar, .dashboard-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 12px; }
+.brand-mark { display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid var(--gold); color: var(--gold-light); font-size: 19px; font-weight: 950; letter-spacing: -2px; transform: skew(-5deg); }
+.brand-mark span { color: var(--white); }
+.brand-copy { display: grid; gap: 1px; }
+.brand-copy strong { font-size: 14px; letter-spacing: .12em; }
+.brand-copy small, .status-pill, .eyebrow, .footer { color: var(--gold); letter-spacing: .16em; font-size: 10px; font-weight: 850; }
+.status-pill { border: 1px solid #725c2b; border-radius: 30px; padding: 8px 12px; white-space: nowrap; }
+.hero { padding: clamp(58px, 10vw, 112px) 0 52px; max-width: 850px; }
+.hero h1 { margin: 16px 0; font-size: clamp(48px, 9vw, 94px); line-height: .94; letter-spacing: -.065em; font-weight: 950; }
+.hero h1 span { color: var(--gold-light); }
+.hero-copy { color: #c2c4c9; max-width: 610px; font-size: 17px; }
+.hero-rule { width: 100%; max-width: 620px; height: 1px; margin: 38px 0 24px; background: var(--line); }
+.hero-rule span { display: block; width: 90px; height: 2px; background: var(--gold); }
+.feature-row { display: flex; flex-wrap: wrap; gap: 28px 48px; }
+.feature-row div { display: grid; gap: 3px; }
+.feature-row strong { color: var(--gold); font-size: 11px; }
+.feature-row span { color: #d6d7d9; font-size: 13px; }
+.access-panel { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: start; padding: 28px; margin: 18px 0 55px; border: 1px solid #514321; border-radius: 18px; background: linear-gradient(120deg, #211e17, var(--panel) 55%); }
+.access-panel h2 { margin: 8px 0; font-size: 25px; }
+.access-panel p { color: var(--muted); margin: 0; }
+.sign-in-form { display: grid; gap: 8px; }
+.sign-in-form label { color: #d7d8db; font-size: 12px; font-weight: 750; }
+.form-row { display: flex; gap: 8px; }
+.form-row input { min-width: 0; flex: 1; padding: 13px 14px; border: 1px solid #41454d; border-radius: 10px; color: var(--white); background: #0d0f11; outline: none; }
+.form-row input:focus { border-color: var(--gold); }
+.form-row button, .button-secondary { border: 0; border-radius: 10px; padding: 12px 16px; background: var(--gold); color: #151515; font-weight: 850; cursor: pointer; }
+.form-row button:disabled { opacity: .6; cursor: wait; }
+.form-message { min-height: 20px; color: var(--gold-light) !important; font-size: 13px; }
+.fine-print { color: #858991 !important; font-size: 11px !important; }
+.footer { display: flex; justify-content: space-between; gap: 15px; padding: 20px 0 30px; border-top: 1px solid var(--line); color: #888b91; font-size: 9px; }
+.dashboard-shell { padding-bottom: 50px; }
+.dashboard-card { margin-top: 60px; padding: clamp(24px, 5vw, 52px); border: 1px solid #514321; border-radius: 18px; background: var(--panel); }
+.dashboard-card h1 { margin: 12px 0; font-size: clamp(34px, 6vw, 58px); }
+.button-secondary { background: var(--panel-soft); color: var(--white); border: 1px solid var(--line); }
+@media (max-width: 720px) {
+  .page-shell, .dashboard-shell { width: min(100% - 28px, 1120px); }
+  .topbar, .dashboard-header { padding: 18px 0; }
+  .brand-copy strong { font-size: 11px; }
+  .brand-mark { width: 42px; height: 42px; }
+  .status-pill { font-size: 8px; padding: 7px 9px; }
+  .access-panel { grid-template-columns: 1fr; gap: 22px; padding: 20px; }
+  .form-row { flex-direction: column; }
+  .form-row button { min-height: 46px; }
+  .footer { flex-direction: column; }
+}
