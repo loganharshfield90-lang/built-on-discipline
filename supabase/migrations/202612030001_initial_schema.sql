@@ -79,14 +79,14 @@ language sql
 stable
 security definer
 set search_path = ''
-as $
+as $$
   select exists (
     select 1 from public.coach_trainee_assignments
     where coach_id = (select auth.uid())
       and trainee_id = target_trainee
       and active = true
   )
-$;
+$$;
 
 create table public.training_programs (
   id uuid primary key default gen_random_uuid(),
