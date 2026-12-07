@@ -18,14 +18,16 @@ export function SignInForm() {
       const { error } = await supabase.auth.signInWithOtp({
         email,
         options: {
+          shouldCreateUser: false,
           emailRedirectTo: `${window.location.origin}/auth/callback`,
         },
       });
 
       if (error) throw error;
-      setMessage("Check your email for your secure sign-in link.");
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Unable to send sign-in link.");
+      setMessage("If your account has been invited, check your email for a secure sign-in link.");
+    } catch {
+      // Keep the response generic so the form does not reveal which emails have accounts.
+      setMessage("If your account has been invited, check your email. Otherwise, ask your coach for access.");
     } finally {
       setBusy(false);
     }
@@ -33,7 +35,7 @@ export function SignInForm() {
 
   return (
     <form className="sign-in-form" onSubmit={handleSubmit}>
-      <label htmlFor="email">Email address</label>
+      <label htmlFor="email">Invited member email</label>
       <div className="form-row">
         <input
           id="email"
@@ -49,7 +51,7 @@ export function SignInForm() {
         </button>
       </div>
       <p className="form-message" aria-live="polite">{message}</p>
-      <p className="fine-print">Passwordless sign-in. Your account and training data will be stored securely.</p>
+      <p className="fine-print">Private member access. Accounts are created by invitation only.</p>
     </form>
   );
 }
