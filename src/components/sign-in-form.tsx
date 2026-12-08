@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/client";
 
 export function SignInForm() {
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -15,19 +16,15 @@ export function SignInForm() {
 
     try {
       const supabase = createClient();
-      const { error } = await supabase.auth.signInWithOtp({
-        email,
-        options: {
-          shouldCreateUser: false,
-          emailRedirectTo: `${window.location.origin}/auth/callback`,
-        },
+      const { error } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
       });
 
       if (error) throw error;
-      setMessage("If your account has been invited, check your email for a secure sign-in link.");
+      window.location.assign("/dashboard");
     } catch {
-      // Keep the response generic so the form does not reveal which emails have accounts.
-      setMessage("If your account has been invited, check your email. Otherwise, ask your coach for access.");
+      setMessage("Sign-in failed. Check your email and password, or ask the platform owner for access.");
     } finally {
       setBusy(false);
     }
@@ -35,21 +32,29 @@ export function SignInForm() {
 
   return (
     <form className="sign-in-form" onSubmit={handleSubmit}>
-      <label htmlFor="email">Invited member email</label>
-      <div className="form-row">
-        <input
-          id="email"
-          type="email"
-          autoComplete="email"
-          placeholder="you@example.com"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          required
-        />
-        <button type="submit" disabled={busy}>
-          {busy ? "Sending…" : "Send sign-in link"}
-        </button>
-      </div>
+      <label htmlFor="email">Member email</label>
+      <input
+        id="email"
+        type="email"
+        autoComplete="email"
+        placeholder="you@example.com"
+        value={email}
+        onChange={(event) => setEmail(event.target.value)}
+        required
+      />
+      <label htmlFor="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        autoComplete="current-password"
+        placeholder="Your password"
+        value={password}
+        onChange={(event) => setPassword(event.target.value)}
+        required
+      />
+      <button type="submit" disabled={busy}>
+        {busy ? "Signing in…" : "Sign in"}
+      </button>
       <p className="form-message" aria-live="polite">{message}</p>
       <p className="fine-print">Private member access. Accounts are created by invitation only.</p>
     </form>
