@@ -98,6 +98,7 @@ export default async function DashboardPage() {
 
       <nav className="dashboard-quick-links" aria-label="Training tools">
         <Link href="/dashboard/workouts"><span>01</span><strong>Workout log</strong><small>Start a session · record sets · track progress</small><b>→</b></Link>
+        <Link href="/dashboard/conditioning"><span>02</span><strong>Conditioning log</strong><small>Running · mileage · OCR conditioning</small><b>→</b></Link>
       </nav>
 
       <section className="metric-grid" aria-label="Training summary">
