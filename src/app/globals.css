@@ -148,3 +148,11 @@ button, input { font: inherit; }
 .exercise-set-row strong { color: var(--white); font-weight: 700; }
 .complete-workout-form { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
 @media (max-width: 520px) { .set-fields { grid-template-columns: 1fr 1fr 1fr; gap: 7px; } .set-entry-form input { padding: 11px 9px; } }
+
+.dashboard-quick-links { margin: 0 0 14px; }
+.dashboard-quick-links a { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 4px 12px; padding: 15px 18px; border: 1px solid #66542a; border-radius: 12px; background: linear-gradient(100deg, #211e17, #141619); }
+.dashboard-quick-links a > span { grid-row: span 2; color: var(--gold); font-size: 11px; font-weight: 900; }
+.dashboard-quick-links strong { font-size: 14px; }
+.dashboard-quick-links small { color: var(--muted); font-size: 11px; }
+.dashboard-quick-links b { grid-column: 3; grid-row: 1 / span 2; color: var(--gold-light); font-size: 20px; }
+.dashboard-quick-links a:hover { border-color: var(--gold); }
