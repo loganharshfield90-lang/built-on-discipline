@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -71,13 +72,13 @@ export default async function DashboardPage() {
   return (
     <main className="dashboard-shell">
       <header className="dashboard-header">
-        <a className="brand" href="/dashboard" aria-label="Built on Discipline dashboard">
+        <Link className="brand" href="/dashboard" aria-label="Built on Discipline dashboard">
           <span className="brand-mark">B<span>O</span>D</span>
           <span className="brand-copy">
             <strong>BUILT ON DISCIPLINE</strong>
             <small>EARN YOUR PROGRESS.</small>
           </span>
-        </a>
+        </Link>
         <div className="header-actions">
           <span className="role-pill">{roleLabel}</span>
           <form action="/auth/sign-out" method="post">
@@ -96,7 +97,7 @@ export default async function DashboardPage() {
       </section>
 
       <nav className="dashboard-quick-links" aria-label="Training tools">
-        <a href="/dashboard/workouts"><span>01</span><strong>Workout log</strong><small>Start a session · record sets · track progress</small><b>→</b></a>
+        <Link href="/dashboard/workouts"><span>01</span><strong>Workout log</strong><small>Start a session · record sets · track progress</small><b>→</b></Link>
       </nav>
 
       <section className="metric-grid" aria-label="Training summary">
