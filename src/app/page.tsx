@@ -1,16 +1,17 @@
+import Link from "next/link";
 import { SignInForm } from "@/components/sign-in-form";
 
 export default function Home() {
   return (
     <main className="page-shell">
       <header className="topbar">
-        <a className="brand" href="/" aria-label="Built on Discipline home">
+        <Link className="brand" href="/" aria-label="Built on Discipline home">
           <span className="brand-mark">B<span>O</span>D</span>
           <span className="brand-copy">
             <strong>BUILT ON DISCIPLINE</strong>
             <small>EARN YOUR PROGRESS.</small>
           </span>
-        </a>
+        </Link>
         <span className="status-pill">FOUNDATION BUILD</span>
       </header>
 
