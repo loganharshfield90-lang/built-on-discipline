@@ -4,7 +4,6 @@ import { createClient } from "@/lib/supabase/server";
 import { completeWorkout, logSet } from "../actions";
 
 type SetEntry = { id: string; exercise_name: string; set_number: number; reps: number; load: number | null; completed: boolean };
-type Session = { id: string; title: string; session_date: string; status: string };
 
 export default async function WorkoutDetailPage({ params, searchParams }: {
   params: Promise<{ id: string }>;
@@ -35,7 +34,7 @@ export default async function WorkoutDetailPage({ params, searchParams }: {
         <Link className="button-secondary" href="/dashboard/workouts">All workouts</Link>
       </header>
       <section className="dashboard-welcome"><div><div className="eyebrow">TRAINING SESSION</div><h1>{session.title}</h1><p className="hero-copy">{new Intl.DateTimeFormat("en-US", { dateStyle: "long" }).format(new Date(session.session_date))} · {session.status.replace("_", " ")}</p></div></section>
-      {errorCode && <p className="form-message">We couldn't save that entry. Check the fields and try again.</p>}
+      {errorCode && <p className="form-message">We couldn&apos;t save that entry. Check the fields and try again.</p>}
       {session.status !== "completed" && <section className="dashboard-panel workout-create-panel">
         <div className="panel-heading"><div><div className="eyebrow">RECORD YOUR WORK</div><h2>Log a set</h2></div><span className="panel-index">01</span></div>
         <form action={logSet} className="set-entry-form">
