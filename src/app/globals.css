@@ -156,3 +156,30 @@ button, input { font: inherit; }
 .dashboard-quick-links small { color: var(--muted); font-size: 11px; }
 .dashboard-quick-links b { grid-column: 3; grid-row: 1 / span 2; color: var(--gold-light); font-size: 20px; }
 .dashboard-quick-links a:hover { border-color: var(--gold); }
+
+
+/* Owner member administration */
+.admin-note { margin: -8px 0 18px; color: var(--muted); font-size: 12px; }
+.admin-member-list { display: grid; gap: 10px; }
+.admin-member { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px; border: 1px solid #2d3137; border-radius: 11px; background: #101214; }
+.admin-member-info { display: grid; gap: 4px; min-width: 0; }
+.admin-member-info strong { overflow-wrap: anywhere; font-size: 13px; }
+.admin-member-info small { color: var(--muted); font-size: 10px; overflow-wrap: anywhere; }
+.admin-inline-form { display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: 8px; grid-column: 1 / -1; }
+.admin-inline-form select, .admin-assignment-form select { min-width: 130px; padding: 10px 12px; border: 1px solid #41454d; border-radius: 9px; color: var(--white); background: #0d0f11; }
+.admin-inline-form .workout-primary, .admin-assignment-form .workout-primary { min-width: 0; margin: 0; padding: 10px 13px; }
+.admin-assignment-form { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 12px; margin-bottom: 20px; }
+.admin-assignment-form label { display: grid; gap: 6px; color: #d7d8db; font-size: 11px; font-weight: 750; }
+.admin-assignment-form select { width: 100%; }
+.admin-assignment-form + .admin-member-list { margin-top: 12px; }
+@media (min-width: 720px) {
+  .admin-member { grid-template-columns: minmax(0, 1fr) auto minmax(220px, auto); }
+  .admin-inline-form { grid-column: auto; }
+}
+@media (max-width: 600px) {
+  .admin-assignment-form { grid-template-columns: 1fr; }
+  .admin-inline-form { justify-content: stretch; }
+  .admin-inline-form select { flex: 1; }
+  .admin-inline-form .workout-primary { flex: 1; justify-content: center; }
+  .admin-member { padding: 12px; }
+}
