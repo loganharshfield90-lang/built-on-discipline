@@ -130,3 +130,21 @@ button, input { font: inherit; }
   .session-status { grid-column: 2; justify-self: start; }
   .dashboard-footer { flex-direction: column; }
 }
+
+/* Workout logging */
+.workout-create-panel, .workout-history-panel { margin-top: 14px; }
+.workout-start-form, .set-entry-form { display: grid; gap: 11px; max-width: 620px; }
+.workout-start-form label, .set-entry-form label { display: grid; gap: 6px; color: #d7d8db; font-size: 12px; font-weight: 750; }
+.workout-start-form input, .set-entry-form input { width: 100%; min-width: 0; padding: 12px 13px; border: 1px solid #41454d; border-radius: 9px; color: var(--white); background: #0d0f11; }
+.set-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.workout-primary { display: inline-flex; justify-content: space-between; align-items: center; gap: 18px; width: fit-content; min-width: 170px; margin-top: 5px; padding: 12px 16px; border: 0; border-radius: 9px; background: var(--gold); color: #151515; font-weight: 850; cursor: pointer; }
+.workout-primary span { font-size: 18px; }
+.workout-session-link { color: inherit; }
+.workout-session-link:hover .session-title { color: var(--gold-light); }
+.exercise-list { display: grid; gap: 16px; }
+.exercise-block { padding: 14px; border: 1px solid #2d3137; border-radius: 11px; background: #101214; }
+.exercise-block h3 { margin: 0 0 10px; font-size: 15px; }
+.exercise-set-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 9px 0; border-top: 1px solid #292d32; color: var(--muted); font-size: 12px; }
+.exercise-set-row strong { color: var(--white); font-weight: 700; }
+.complete-workout-form { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+@media (max-width: 520px) { .set-fields { grid-template-columns: 1fr 1fr 1fr; gap: 7px; } .set-entry-form input { padding: 11px 9px; } }
