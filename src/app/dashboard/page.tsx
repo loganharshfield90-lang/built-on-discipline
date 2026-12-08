@@ -95,6 +95,10 @@ export default async function DashboardPage() {
         <div className="welcome-mark" aria-hidden="true">BOD<span> / 01</span></div>
       </section>
 
+      <nav className="dashboard-quick-links" aria-label="Training tools">
+        <a href="/dashboard/workouts"><span>01</span><strong>Workout log</strong><small>Start a session · record sets · track progress</small><b>→</b></a>
+      </nav>
+
       <section className="metric-grid" aria-label="Training summary">
         <article className="metric-card">
           <span className="metric-label">ACTIVE PROGRAMS</span>
