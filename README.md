@@ -57,11 +57,13 @@ Never put a Supabase service-role key or database password in browser code, GitH
 
 ## Deployment
 
-Connect this repository to Vercel after the preview is ready. Add the two public Supabase environment variables in Vercel project settings, and add the production domain plus `/auth/callback` to Supabase's allowed redirect URLs.
+The Vercel project is connected to this GitHub repository. The Vercel Production Branch is configured as `foundation/product-blueprint`; pushes to that branch trigger production deployments. Keep `main` as the protected baseline and do not merge development work into it without explicit approval.
+
+Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to the Vercel Production and Preview environments. In Supabase Authentication URL Configuration, add the deployed Vercel domain and its `/auth/callback` path to the allowed redirect URLs.
 
 ## Release safeguards
 
-- Keep development on `foundation/product-blueprint` until reviewed.
-- Do not merge into `main` or deploy to production without owner approval.
+- Develop and validate on `foundation/product-blueprint`.
+- Keep `main` untouched until a reviewed release is approved.
 - Enforce roles and data access through database policies and server-side checks.
-- The current dashboard confirms authentication only; training modules and live reporting are not implemented yet.
+- The current dashboard confirms authentication and includes workout/conditioning logging foundations; coach and owner workflows are still in development.
