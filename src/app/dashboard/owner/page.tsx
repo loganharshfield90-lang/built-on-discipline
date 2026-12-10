@@ -132,7 +132,7 @@ export default async function OwnerDashboardPage() {
           <label>Coach<select name="coach_id" required defaultValue=""><option value="" disabled>Select a coach</option>{coaches.map((coach) => <option key={coach.id} value={coach.id}>{memberLabel(coach)}</option>)}</select></label>
           <label>Athlete<select name="trainee_id" required defaultValue=""><option value="" disabled>Select an athlete</option>{athletes.map((athlete) => <option key={athlete.id} value={athlete.id}>{memberLabel(athlete)}</option>)}</select></label>
           <button className="workout-primary" type="submit">Create assignment</button>
-        </form> : <div className="empty-state"><strong>You'll need at least one coach and one athlete.</strong><p>Change member roles above, then return here to connect them.</p></div>}
+        </form> : <div className="empty-state"><strong>You&apos;ll need at least one coach and one athlete.</strong><p>Change member roles above, then return here to connect them.</p></div>}
         <div className="admin-member-list">
           {assignments.map((assignment) => {
             const coach = members.find((member) => member.id === assignment.coach_id);
