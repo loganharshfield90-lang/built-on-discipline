@@ -98,6 +98,7 @@ export default async function DashboardPage() {
 
       <nav className="dashboard-quick-links" aria-label="Training tools">
         {role === "owner" ? <Link href="/dashboard/owner"><span>00</span><strong>Owner control center</strong><small>Members · coaching · platform overview</small><b>→</b></Link> : null}
+        {role === "coach" ? <Link href="/dashboard/coach"><span>00</span><strong>Coach control center</strong><small>Assigned athletes · training activity · roster overview</small><b>→</b></Link> : null}
         <Link href="/dashboard/workouts"><span>01</span><strong>Workout log</strong><small>Start a session · record sets · track progress</small><b>→</b></Link>
         <Link href="/dashboard/conditioning"><span>02</span><strong>Conditioning log</strong><small>Running · mileage · OCR conditioning</small><b>→</b></Link>
       </nav>
